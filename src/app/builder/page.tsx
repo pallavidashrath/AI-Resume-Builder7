@@ -1,11 +1,13 @@
 "use client";
 
-import { useResume } from "@/context/ResumeContext";
+import { useResume, COLOR_THEMES } from "@/context/ResumeContext";
 import ResumePreview from "@/components/ResumePreview";
 import ATSScorePanel from "@/components/ATSScorePanel";
 import { TemplateType } from "@/context/ResumeContext";
 import { analyzeBullets } from "@/utils/bulletDiscipline";
 import TagInput from "@/components/TagInput";
+import TemplateThumbnail from "@/components/TemplateThumbnail";
+import ColorThemePicker from "@/components/ColorThemePicker";
 import { useState } from "react";
 
 function SectionHeader({ title }: { title: string }) {
@@ -141,6 +143,7 @@ export default function BuilderPage() {
     updateProject,
     removeProject,
     updateTemplate,
+    updateAccentColor,
   } = useResume();
 
   const [expandedProjects, setExpandedProjects] = useState<string[]>([]);
@@ -440,19 +443,43 @@ export default function BuilderPage() {
 
         {/* RIGHT — Live Preview + ATS Score */}
         <div className="w-[45%] overflow-y-auto bg-neutral-50">
-          <div className="sticky top-0 bg-neutral-50 border-b border-neutral-200 px-6 py-3 z-10">
-            <div className="flex items-center justify-between mb-3">
+          <div className="sticky top-0 bg-neutral-50 border-b border-neutral-200 px-6 py-4 z-10 space-y-4">
+            <div className="flex items-center justify-between">
               <span className="text-xs font-semibold text-neutral-400 uppercase tracking-widest">Live Preview</span>
               <span className="text-xs text-neutral-300">Updates as you type</span>
             </div>
-            {/* Template Selector */}
-            <div className="flex gap-2 mt-2">
-              <TemplateTab template="classic" label="Classic" />
-              <TemplateTab template="modern" label="Modern" />
-              <TemplateTab template="minimal" label="Minimal" />
+            
+            {/* Template Thumbnails */}
+            <div>
+              <p className="text-xs font-medium text-neutral-600 mb-2">Choose Template:</p>
+              <div className="flex gap-3">
+                <TemplateThumbnail 
+                  template="classic"
+                  isActive={resume.template === "classic"}
+                  onClick={() => updateTemplate("classic")}
+                />
+                <TemplateThumbnail 
+                  template="modern"
+                  isActive={resume.template === "modern"}
+                  onClick={() => updateTemplate("modern")}
+                />
+                <TemplateThumbnail 
+                  template="minimal"
+                  isActive={resume.template === "minimal"}
+                  onClick={() => updateTemplate("minimal")}
+                />
+              </div>
             </div>
+
+            {/* Color Theme Picker */}
+            <ColorThemePicker
+              themes={COLOR_THEMES}
+              activeColor={resume.accentColor}
+              onColorChange={updateAccentColor}
+            />
           </div>
-          <div className="p-8 space-y-6">
+          
+          <div className="p-6 space-y-6">
             {/* ATS Score Panel */}
             <ATSScorePanel />
             

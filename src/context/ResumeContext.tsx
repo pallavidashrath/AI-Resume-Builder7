@@ -32,6 +32,19 @@ export interface ProjectEntry {
 
 export type TemplateType = "classic" | "modern" | "minimal";
 
+export interface ColorTheme {
+  name: string;
+  value: string; // HSL value (e.g., "168, 60%, 40%")
+}
+
+export const COLOR_THEMES: ColorTheme[] = [
+  { name: "Teal", value: "168, 60%, 40%" },
+  { name: "Navy", value: "220, 60%, 35%" },
+  { name: "Burgundy", value: "345, 60%, 35%" },
+  { name: "Forest", value: "150, 50%, 30%" },
+  { name: "Charcoal", value: "0, 0%, 25%" },
+];
+
 export interface ResumeData {
   personalInfo: {
     name: string;
@@ -53,6 +66,7 @@ export interface ResumeData {
     linkedin: string;
   };
   template: TemplateType;
+  accentColor: string; // HSL value
 }
 
 const LS_KEY = "resumeBuilderData";
@@ -129,6 +143,7 @@ const SAMPLE_DATA: ResumeData = {
     linkedin: "https://linkedin.com/in/pallavidashrath",
   },
   template: "classic" as TemplateType,
+  accentColor: "168, 60%, 40%", // Default Teal
 };
 
 const EMPTY_DATA: ResumeData = {
@@ -144,6 +159,7 @@ const EMPTY_DATA: ResumeData = {
   },
   links: { github: "", linkedin: "" },
   template: "classic" as TemplateType,
+  accentColor: "168, 60%, 40%", // Default Teal
 };
 
 function loadFromLocalStorage(): ResumeData {
@@ -213,6 +229,7 @@ function loadFromLocalStorage(): ResumeData {
       skills: skillsData,
       links: { ...EMPTY_DATA.links, ...parsed.links },
       template: template,
+      accentColor: parsed.accentColor || "168, 60%, 40%", // Default Teal
     };
   } catch {
     return EMPTY_DATA;
@@ -239,6 +256,7 @@ interface ResumeContextType {
   updateProject: (id: string, field: keyof ProjectEntry, value: string | string[]) => void;
   removeProject: (id: string) => void;
   updateTemplate: (template: TemplateType) => void;
+  updateAccentColor: (color: string) => void;
 }
 
 const ResumeContext = createContext<ResumeContextType | undefined>(undefined);
@@ -375,6 +393,10 @@ export function ResumeProvider({ children }: { children: React.ReactNode }) {
     setResume((prev) => ({ ...prev, template }));
   };
 
+  const updateAccentColor = (color: string) => {
+    setResume((prev) => ({ ...prev, accentColor: color }));
+  };
+
   return (
     <ResumeContext.Provider
       value={{
@@ -397,6 +419,7 @@ export function ResumeProvider({ children }: { children: React.ReactNode }) {
         updateProject,
         removeProject,
         updateTemplate,
+        updateAccentColor,
       }}
     >
       {children}

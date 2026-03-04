@@ -22,12 +22,15 @@ export default function PreviewPage() {
   const templateStyles = TEMPLATE_STYLES[template];
   const { updateTemplate } = useResume();
   const [showCopiedMessage, setShowCopiedMessage] = useState(false);
+  const [showPdfMessage, setShowPdfMessage] = useState(false);
 
   // Validation: Check for critical missing info
   const hasCriticalMissingInfo = !personalInfo.name || (experience.length === 0 && projects.length === 0);
 
   // Handle print/PDF
   const handlePrint = () => {
+    setShowPdfMessage(true);
+    setTimeout(() => setShowPdfMessage(false), 3000);
     window.print();
   };
 
@@ -136,6 +139,18 @@ export default function PreviewPage() {
                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
               </svg>
               Resume copied to clipboard!
+            </p>
+          </div>
+        )}
+
+        {/* PDF Export Message (hidden in print) */}
+        {showPdfMessage && (
+          <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-md no-print">
+            <p className="text-xs text-blue-800 flex items-center gap-2">
+              <svg className="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+              </svg>
+              PDF export ready! Check your downloads.
             </p>
           </div>
         )}
